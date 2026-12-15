@@ -241,10 +241,10 @@ def apply_sort_order(
 
     return queryset.order_by(ordering, 'pk'), sort
 
-def apply_pagination(request: HttpRequest, queryset: QuerySet[T]) -> Page:
+def apply_pagination(request: HttpRequest, queryset: QuerySet[T], count: int | None = None) -> Page:
     """
-        For the given `queryset`,
-        apply pagination based on request.GET['page'].
+        For the given `queryset`, apply pagination based on request.GET['page'].
+        Pass `count` when the total is already known to skip the paginator's COUNT query.
     """
     # Support either GET or POST request params
     params = getattr(request, request.method)
@@ -254,6 +254,10 @@ def apply_pagination(request: HttpRequest, queryset: QuerySet[T]) -> Page:
     except ValueError:
         page = 1
     paginator = Paginator(queryset, settings.MAX_USER_LIST_SIZE)
+
+    if count is not None:
+        paginator.count = count
+
     try:
         return paginator.page(page)
     except EmptyPage:
