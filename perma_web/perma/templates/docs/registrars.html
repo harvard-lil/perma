@@ -2,7 +2,7 @@
 {% block title %} | Docs{% endblock %}
 
 {% block meta_description %}
-This section of the user guide describes the Perma.cc library consortium and the ways libraries make Perma.cc possible.
+This section of the user guide describes the Perma.cc network and the ways libraries and other organizations make Perma.cc possible.
 {% endblock %}
 
 {% block bodyFlags %}_userguide{% endblock %}
@@ -13,7 +13,7 @@ This section of the user guide describes the Perma.cc library consortium and the
 <div class="container cont-fixed">
   <div class="row">
     <div class="col-sm-12">
-      <h1>Perma.cc user guide <span class="subsection">For Libraries and Other Registrars</span></h1>
+      <h1>Perma.cc user guide <span class="subsection">Registrars</span></h1>
     </div>
   </div>
 </div>
@@ -43,7 +43,7 @@ This section of the user guide describes the Perma.cc library consortium and the
             </ul>
             <h3 class="reading-toc-chapter"><a href="#affiliated-individuals">Affiliated Individuals</a></h3>
             <ul>
-              <li class="reading-toc-section"><a href="#adding-sponsored-users">Adding sponored users</a></li>
+              <li class="reading-toc-section"><a href="#adding-sponsored-users">Adding sponsored users</a></li>
               <li class="reading-toc-section"><a href="#supervising-sponsored-users">Supervising sponsored users</a></li>
             </ul>
             <h3 class="reading-toc-chapter"><a href="#registrar-resources">Resources for Registrars</a></h3>
@@ -56,7 +56,7 @@ This section of the user guide describes the Perma.cc library consortium and the
 
     <div class="col-sm-8 reading-body">
       <h2 id="libraries-and-registrars" class="body-ah">About Registrars</h2>
-      <p class="body-text">Perma.cc is administered by a network of libraries and other trusted entities that act as registrars. Each registrar manages its own community of affiliated individuals and groups.</p>
+      <p class="body-text">Registrars are the backbone of the Perma.cc network. They are typically libraries, courts, law firms, government offices, fact-checkers, nonprofits, and other institutions that commit to preserving web content and citations for the long-term. As a registrar, you serve as a trusted intermediary between Perma.cc and your community. Each registrar manages its own community of affiliated individuals and groups.</p>
 
       <h3 id="becoming-registrar" class="body-bh">Becoming a registrar</h3>
       <p class="body-text">All academic libraries and courts are invited to become registrars for free and to extend free Perma service to those within their communities. If you are interested, please contact us via this <a href="{% url 'sign_up_libraries' %}">inquiry form</a> and we will follow up to learn more about your institution and what kinds of users and usage you intend to support.</p>
@@ -65,10 +65,10 @@ This section of the user guide describes the Perma.cc library consortium and the
       <h3 id="libraries-authority" class="body-bh">Authority and responsibilities</h3>
       <p class="body-text">Registrars have administrative oversight and responsibility for their communities. Registrars can create new archiving organizations and affiliate users with those organizations. Registrars also can affiliate directly with individual users, who we refer to as "sponsored users."</p>
       <p class="body-text">As a registrar, you'll help train and support Perma users within your community and you'll be the main point of contact between your community and the Perma team. That means you are the main point of contact for questions from your Perma users regarding policies and practices. Any questions submitted via the Perma contact form will be sent to you to address (the Perma team will be cc'd on them as well, in case the question pertains to a bug or technical issue).</p>
-      <p class="body-text">You'll also be responsible for ensuring that those in your community do not abuse their accounts. Every Perma Record created by anyone within your community becomes automatically associated with you, as the relevant registrar, so it's important that you exercise judgment in approving archiving organizations and sponsored users. If you like, you can adopt policies and best practices for Perma.cc usage by those in your community.</p>
+      <p class="body-text">You'll also be responsible for ensuring that those in your community do not abuse their accounts. Every Perma Link created by anyone within your community becomes automatically associated with you, as the relevant registrar, so it's important that you exercise judgment in approving archiving organizations and sponsored users. If you like, you can adopt policies and best practices for Perma.cc usage by those in your community.</p>
 
       <h2 class="body-ah" id="affiliated-orgs">Affiliated Organizations</h2>
-      <p class="body-text">Each registrar can set up any number of affiliated archiving organizations, which are groups of individual users who can collaborate with each other and share access to records preserved on their organization's behalf. The most common example of an archiving organization is a journal in which all of the journal's editors work together, have administrative access to the records preserved on the journal's behalf and decide which individuals to include in the organization.</p>
+      <p class="body-text">Each registrar can set up any number of affiliated archiving organizations, which are groups of individual users who can collaborate with each other and share access to Perma Links preserved on their organization's behalf. The most common example of an archiving organization is a journal in which all of the journal's editors work together, have administrative access to the Perma Links preserved on the journal's behalf and decide which individuals to include in the organization.</p>
 
       <h3 id="creating-orgs" class="body-bh">Creating new archiving organizations</h3>
       <p class="body-text">Creating new archiving organizations is easy for registrars. Just select "Organizations" in the main dropdown menu. Click "add new organization," enter the name of the organization in the form and submit.</p>
@@ -81,19 +81,19 @@ This section of the user guide describes the Perma.cc library consortium and the
       <p class="body-text">Users can be affiliated with more than one archiving org. To assign someone to another org, click on "Organization users" in the main dropdown menu," then click "add organization user," enter the user's email address and select the appropriate archiving org.</p>
 
       <h3 id="authority" class="body-bh">Authority and responsibilities</h3>
-      <p class="body-text">The members of an organization can create Perma Records on behalf of the organization. They also can affiliate other Perma users with the organization or remove users from the organization.</p>
+      <p class="body-text">The members of an organization can create Perma Links on behalf of the organization. They also can affiliate other Perma users with the organization or remove users from the organization.</p>
       <p class="body-text">Typically an organization is a collection of Perma users working together on a journal, for a faculty member, for a court or for a law firm. The organization is responsible for ensuring that its users do not abuse their authority. Every link created by anyone on behalf of the organization becomes automatically associated with the entire organization, so it's important that you exercise judgment about who can be affiliated and what kinds of activities on behalf of the organization are appropriate. If you like, you can adopt policies and best practices for Perma usage by those in your organization.</p>
       <p class="body-text">Within an organization, every user has access to all of the links created on behalf of the org. This lets organization users work collaboratively and manage links across the organization. Every user within the organization also has the ability to add or remove other users from the organization.</p>
 
       <h3 id="privacy" class="body-bh">Organizations and default link privacy</h3>
-      <p class="body-text">In general, Perma Records are public by default and accessible by anyone at the corresponding Perma Link. In some cases, however, registrars or organizations may prefer for their Perma Records to be made <a href="{% url 'docs_perma_link_creation' %}#private-records">automatically private on creation</a>, then individually toggled to public at a later date, for instance, upon issuance of the document containing the citation.
+      <p class="body-text">In general, Perma Links are public by default and accessible by anyone at the corresponding Perma Link. In some cases, however, registrars or organizations may prefer for their Perma Links to be made <a href="{% url 'docs_perma_link_creation' %}#private-records">automatically private on creation</a>, then individually toggled to public at a later date, for instance, upon issuance of the document containing the citation.
       </p>
 
-      <p class="body-text">To configure a single organization, select "Organizations" in the main menu, then locate the organization in the list. Click "edit" then press the "set to private" button. From that point forward, all new Perma Records will be private. The privacy of already-created Perma Records will not be affected.</p>
+      <p class="body-text">To configure a single organization, select "Organizations" in the main menu, then locate the organization in the list. Click "edit" then press the "set to private" button. From that point forward, all new Perma Links will be private. The privacy of already-created Perma Links will not be affected.</p>
 
       <img src="{{ STATIC_URL }}img/docs/set-to-private.png" class="img-responsive screen-shot" alt="Screenshot of the 'edit organization' page. Links are public by default, followed by a 'set to private' button."/>
 
-      <p class="body-text">If a registrar prefers to make this the default for any newly-created organization in their network, simply <a href="{% url 'contact' %}">contact us</a>, and an administrator can enable the option for your account. From that point forward, all newly-created organizations will default to private. The default for already-created organizations and the privacy of already-created Perma Records will not be affected.</p>
+      <p class="body-text">If a registrar prefers to make this the default for any newly-created organization in their network, simply <a href="{% url 'contact' %}">contact us</a>, and an administrator can enable the option for your account. From that point forward, all newly-created organizations will default to private. The default for already-created organizations and the privacy of already-created Perma Links will not be affected.</p>
 
       <p class="body-text">Registrars can update the privacy setting for any individual organization in their network independently of the registrar's default setting.</p>
 
@@ -109,11 +109,12 @@ This section of the user guide describes the Perma.cc library consortium and the
       <p class="body-text">Registrars have access to all of the links made by individuals affiliated with them. Registrars also can remove affiliated individuals at any time.</p>
 
       <h2 id="registrar-resources" class="body-ah">Resources for Registrars</h2>
-      <p class="body-text">We've created short guides for common types of users. You're welcome to download these as PDFs and share them with your communities. If you'd like to adapt them directly, the text is also available on Google Docs, below. We welcome your comments and feedback!</p>
-      <p class="body-text">For academic journals: <a href="{{ STATIC_URL }}pdfs/guide-journals.pdf" download="Perma-guide-for-journals.pdf">PDF</a> / <a href="https://docs.google.com/document/d/1S7xpKIQlikJ-RYivVxNWyte_HLIR7n5KqJ8pTull3to/edit?usp=sharing">Google Docs</a></p>
-      <p class="body-text">For academic faculty: <a href="{{ STATIC_URL }}pdfs/guide-faculty.pdf" download="Perma-guide-for-faculty.pdf">PDF</a> / <a href="https://docs.google.com/document/d/1oXt39-P0O92j5cOUEetrfjt9HFCqV7e6lnTJdKqTiB0/edit?usp=sharing">Google Docs</a></p>
-      <p class="body-text">For librarian colleagues: <a href="{{ STATIC_URL }}pdfs/guide-librarians.pdf" download="Perma-guide-for-librarians.pdf">PDF</a> / <a href="https://docs.google.com/document/d/13YRXZpc4jhZFc0UWB_RbPXGetyr72KqaLpmPi4ydPR0/edit?usp=sharing">Google Docs</a></p>
-      <p class="body-text">For copyright-related questions: <a href="{{ STATIC_URL }}pdfs/guide-copyright.pdf" download="Citation-Based Web Archiving and Copyright.pdf">PDF</a> / <a href="https://drive.google.com/file/d/1zxkH5rfJO7BArmFmlL_9S8EwDHEPu4ko/view?usp=sharing">Google Docs</a></p>
+      <p class="body-text">Our team is here to support registrar users. Whether you have questions about setting up your registrar account, managing your network of users, or need training, just <a href="{% url 'contact' %}">reach out</a>.</p>
+      <ul class="body-text">
+        <li class="tight"><a href="https://docs.google.com/document/d/1ZNheAxvY24HBvRbxsDBJAgK7Q_syHYOplTNKQ47PQZA/edit?usp=sharing">1-Page Quick Start Guide for Registrars</a></li>
+        <li class="tight"><a href="https://drive.google.com/file/d/1r-ktqfaN6l1VogXfQkVY0cZlCYPZUQ43/view?usp=sharing">Registrar Diagram: User Types and Affiliations</a></li>
+        <li class="tight"><a href="https://drive.google.com/file/d/1iGTqDej9sfmuR205L1fgYW03DvnbedvH/view?usp=sharing">Sample Registrar Account Set-Ups</a></li>
+      </ul>
     </div>
   </div>
 </div>
