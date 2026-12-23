@@ -26,6 +26,7 @@ Perma.cc prevents link rot.
           <li class="reading-toc-chapter _active"><a href="#why-use-perma">Why use Perma?</a></li>
           <li class="reading-toc-chapter"><a href="#what-is-perma">What is Perma?</a></li>
           <li class="reading-toc-chapter"><a href="#how-perma-works">How does Perma work?</a></li>
+          <li class="reading-toc-chapter"><a href="#how-perma-is-different">How is Perma different?</a></li>
           <li class="reading-toc-chapter"><a href="#who-runs-perma">Who runs Perma?</a></li>
         </ul>
       </nav>
@@ -36,7 +37,7 @@ Perma.cc prevents link rot.
       <p class="body-text">Perma is a web archiving service that prevents link rot in citations.</p>
       <p class="body-text">Websites frequently change or disappear, and when that happens, citations can end up pointing to broken, incorrect, or even malicious pages. This is known as link rot (and, more broadly, reference rot). It’s a big problem, especially for academic scholarship and judicial opinions, which depend heavily on citations to stable sources that readers can access.</p>
       <p class="body-text">A <a href="https://perma.cc/48QZ-DT6L">2014 study by researchers at Harvard Law School</a> found that more than 70% of the links in a sample of law journals and 50% of the links in Supreme Court opinions were no longer accessible or no longer pointed to the same material. A 2024 <a href="https://perma.cc/43ZU-GL8N">Pew Research Center study</a> found that 38% of all webpages from 2013–2023 were no longer accessible as of October 2023, with substantial rates of broken or vanished content on government sites, news sites, Wikipedia references, and social media posts.</p>
-      <p class="body-text">More than 7 million links preserved. Over 800 partner institutions worldwide. For more than a decade, academic libraries, courts, law firms, government agencies, and news organizations have relied on Perma to fight link rot and safeguard the citations that the scholarly and legal record depends on.</p>
+      <p class="body-text"><i>More than 7 million links preserved. Over 800 partner institutions worldwide.</i> For more than a decade, academic libraries, courts, law firms, government agencies, and news organizations have relied on Perma to fight link rot and safeguard the citations that the scholarly and legal record depends on.</p>
     </div>
   </div>
 </div>
@@ -56,9 +57,24 @@ Perma.cc prevents link rot.
   <div class="row">
     <div class="col-sm-8 docs reading-body col-right">
       <h2 class="body-ah">How does Perma work?</h2>
-      <p class="body-text">You provide Perma.cc with the URL of any page on the open web that you want to preserve and cite. Perma’s capture software will visit the URL you indicated, capture the data, preserve it in our collection, and create a unique Perma Link (e.g., perma.cc/ABCD-1234) that points to that archived page. You can then use that Perma Link in your citation to give readers access to a stable, accurate record of the source you referenced, even if the original changes or disappears from the web.</p>
-      <p class="body-text">A Perma Link works like any other URL. Click it to go straight to the archived page. You don’t need a Perma account to view a public Perma Link.</p>
+      <p class="body-text">You provide Perma.cc with the URL of any page on the open web that you want to preserve and cite. Perma’s capture software will visit the URL you indicated, record the page’s contents, preserve them in our collection, and create a unique Perma Link (e.g., perma.cc/ABCD-1234) that points to the archived page. You can then use that Perma Link in your citation so readers can see the page exactly as it was at the moment of capture.</p>
+      <p class="body-text">A Perma Link works like any other URL. Click it to go straight to the archived page, which is played back from Perma’s records rather than loaded from the live site. You don’t need a Perma account to view a public Perma Link.</p>
       <p class="body-text">To learn more about how Perma works, take a look at our <a href="{% url 'docs' %}">user guide</a>.</p>
+    </div>
+  </div>
+</div>
+
+<div class="container cont-reading cont-fixed" id="how-perma-is-different">
+  <div class="row">
+    <div class="col-sm-8 docs reading-body col-right">
+      <h2 class="body-ah">How is Perma different from other web archiving tools?</h2>
+      <p class="body-text">Perma is purpose-built for citation and creates precise, high-fidelity snapshots of individual web pages for academic and legal citations. Our core principles are fidelity, specificity, and provenance.</p>
+      <ul class="body-text" style="list-style-type: disc; padding-left: 1.25em;">
+        <li><p class="body-text">Single-page, high-fidelity captures: Each Perma Link is a self-contained record of a single page at a single moment, with everything needed to display it. It’s never pieced together from multiple captures or crawls.</p></li>
+        <li><p class="body-text">No-alterations, provenance-focused design: Perma is designed to be a reliable witness of the web. It records the original web traffic observed by Perma's Harvard-backed capture software so that users can rely on its accuracy and authenticity.</p></li>
+        <li><p class="body-text">Citation-ready presentation: Perma Links are designed to fit seamlessly into professional publications with short, stable URLs and clear, citation-specific metadata in the header for readers.</p></li>
+        <li><p class="body-text">Built for long-term reliability: Perma’s capture process and the way we store the resulting WARC and WACZ files ensures that the accuracy and authenticity of each archived page can be attested to over time. Perma.cc has the privilege of being part of the Harvard Law School Library, an institution that has been preserving and providing access to knowledge and scholarly work for over 200 years.</p></li>
+      </ul>
     </div>
   </div>
 </div>
