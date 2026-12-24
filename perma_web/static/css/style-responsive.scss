@@ -1913,6 +1913,32 @@ h3.page-section-title {
   }
 }
 
+// The user guide menu (the one inside a <nav>) keeps the current page in its
+// normal place on phones instead of moving it to the top, so style it like the
+// other rows, marked with a white background and a blue bar on the left,
+// rather than as a title.
+.overview nav .row .overview-module._active {
+  order: 0;
+  @media (max-width: $width-tablet - 1) {
+    .overview-module-content {
+      border: 0 !important;
+      border-left: 4px solid $color-blue !important;
+      margin: 0;
+      padding: $grid $double $grid $double - 4px; // keep the text aligned with the other rows
+      strong {
+        font-size: 14px;
+        font-weight: 700;
+        line-height: 1.3;
+      }
+      // Keep the (hidden) arrow so the line is as tall as the other items'.
+      strong:after {
+        display: inline-block;
+        visibility: hidden;
+      }
+    }
+  }
+}
+
 .overview-module {
   border-bottom: 1px solid white;
   @include respond-desktop {

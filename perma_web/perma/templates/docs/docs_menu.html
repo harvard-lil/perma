@@ -1,7 +1,7 @@
 <div class="container cont-full-bleed overview">
   <div class="container cont-full-bleed cont-sm-fixed">
-    <div class="row row-no-bleed">
-      <nav aria-label="User Guide Table of Contents">
+    <nav aria-label="User Guide Table of Contents">
+      <div class="row row-no-bleed">
         <div class="col col-sm-by5 overview-module col-no-gutter{% if request.path == "/docs" %} _active{% endif %}">
           {% if request.path == "/docs" %}
           <div class="overview-module-content" aria-current="page">
@@ -56,7 +56,7 @@
             <p class="overview-module-description">Answers to your common questions about Perma.cc.</p>
           {% if request.path == "/docs/faq" %}</div>{% else %}</a>{% endif %}
         </div>
-      </nav>
-    </div>
+      </div>
+    </nav>
   </div>
 </div>
