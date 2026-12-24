@@ -12,8 +12,8 @@
     <div class="row">
       <div class="col-xs-12 col-sm-7">
         <h1 class="section-title">Websites change. <span class="_noWrap">Perma Links don’t.</span></h1>
-        <p class="primary-intro"><strong>Perma.cc</strong> helps scholars, journals, courts, and others create permanent records of the web sources <span class="_noWrap">they cite.</span></p>
-        <p class="primary-intro _showDesktop">Perma.cc is simple, easy to use, and is built and supported by libraries.</p>
+        <p class="primary-intro"><strong>Perma.cc</strong> is a web archiving service that helps scholars, courts, lawyers, journalists, and others create permanent records of the webpages <span class="_noWrap">they cite.</span></p>
+        <p class="primary-intro _showDesktop">Perma.cc is purpose-built for citation and is simple and easy to use.</p>
       </div>
       <div class="col-xs-12 col-sm-5">
         <img src="{{ STATIC_URL }}img/websites-change-square_unlinked.svg"
@@ -28,8 +28,8 @@
         {% if request.user.is_authenticated %}
           <a href="{% url 'create_link' %}" class="btn btn-large">Create and manage your Perma Links</a>
         {% else %}
-          <a href="{% url 'sign_up' %}" class="btn btn-large">Sign up and use Perma.cc</a>
-          <a href="{% url 'sign_up_libraries' %}" class="btn btn-large-alt">How can my library get involved?</a>
+          <a href="{% url 'sign_up' %}" class="btn btn-large">Sign up</a>
+          <a href="{% url 'about' %}" class="btn btn-large-alt">Learn more</a>
         {% endif %}
       </div>
     </div>
@@ -178,17 +178,16 @@
     <div class="row">
       <div class="col-xs-12 col-sm-6">
         <h3 class="section-ah">We’re committed to preservation</h3>
-        <p class="section-body">Websites change, go away, and get taken down. When they do, linked citations can lead to broken, blank, unintentional, or even malicious pages. This decay is called “link rot.” Perma.cc helps scholars, journals and courts prevent link rot by creating permanent, reliable, unalterable links to the online sources cited in their work.</p>
+        <p class="section-body">Perma has preserved more than 7 million links. Once you create a Perma Link, neither its content nor its address will change, no matter what happens to the original link.</p>
         <a href="{% url 'docs_perma_link_creation' %}" class="btn btn-small">All about Perma Links</a>
       </div>
       <div class="col-xs-12 col-sm-6">
         <h3 class="section-ah">Frequently asked questions</h3>
-        <p class="section-body">Once you capture a Perma Link, neither its content nor its address will change, no matter what happens to the original link.</p>
         <ul class="section-list">
-          <li class="section-list-item"><a class="outside" href="{% url 'docs_faq' %}#general"><strong>Who runs Perma.cc?</strong></a></li>
-          <li class="section-list-item"><a class="outside" href="{% url 'docs_faq' %}#general"><strong>How long do Perma links last?</strong></a></li>
-          <li class="section-list-item"><a class="outside" href="{% url 'docs_faq' %}#general"><strong>Can I delete a Perma link?</strong></a></li>
-          <li class="section-list-item"><a class="outside" href="{% url 'docs_faq' %}#technical"><strong>Is Perma.cc open source?</strong></a></li>
+          <li class="section-list-item"><a class="outside" href="{% url 'docs_faq' %}#who-can-use"><strong>Who can use Perma, and is it free?</strong></a></li>
+          <li class="section-list-item"><a class="outside" href="{% url 'docs_faq' %}#how-long"><strong>How long will you keep my Perma Links?</strong></a></li>
+          <li class="section-list-item"><a class="outside" href="{% url 'docs_faq' %}#edit-or-delete"><strong>Can I edit or delete a Perma Link?</strong></a></li>
+          <li class="section-list-item"><a class="outside" href="{% url 'docs_faq' %}#open-source"><strong>Is Perma open source?</strong></a></li>
           <li class="section-list-item"><a class="outside" href="{% url 'privacy_policy' %}"><strong>What’s your privacy policy?</strong></a></li>
         </ul>
         <a href="{% url 'docs_faq' %}" class="btn btn-small">More questions? Get more answers.</a>
@@ -255,7 +254,7 @@
 <section id="landing-institutions" class="container-fluid">
   <div class="container cont-fixed">
     <h2 class="section-title">Built to last.</h2>
-    <p class="section-subtitle">Libraries are in the forever business. We’re committed to preserving your digital records to the same standards that we preserve physical records. That’s why over 150 journals, courts, and universities trust us with their citations.</p>
+    <p class="section-subtitle">Developed by the <a href="https://lil.law.harvard.edu/">Library Innovation Lab</a> at Harvard Law School Library, Perma is backed by the preservation expertise of libraries. For centuries, libraries have kept physical and digital materials safe, and Perma has been doing the same for links for over a decade. More than 800 academic libraries, courts, law firms, government agencies, and media organizations rely on Perma to keep the scholarly, legal, and public record intact.</p>
     <div class="row row-subsection">
       <div class="col-xs-12 section-hed">
         <h3 class="section-ah">Articles and awards</h3>
