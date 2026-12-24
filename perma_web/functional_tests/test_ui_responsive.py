@@ -93,7 +93,7 @@ def test_showdesktop_element_hidden_just_below_desktop_breakpoint(page, ui_urls)
     page.set_viewport_size(JUST_BELOW_DESKTOP)
     page.goto(ui_urls("landing"))
 
-    expect(page.get_by_text("Perma.cc is simple, easy to use")).to_be_hidden()
+    expect(page.get_by_text("Perma.cc is purpose-built for citation")).to_be_hidden()
 
 
 @pytest.mark.uses_storage
@@ -102,7 +102,7 @@ def test_showdesktop_element_visible_at_desktop_breakpoint(page, ui_urls) -> Non
     page.set_viewport_size(AT_DESKTOP)
     page.goto(ui_urls("landing"))
 
-    expect(page.get_by_text("Perma.cc is simple, easy to use")).to_be_visible()
+    expect(page.get_by_text("Perma.cc is purpose-built for citation")).to_be_visible()
 
 
 @pytest.mark.uses_storage

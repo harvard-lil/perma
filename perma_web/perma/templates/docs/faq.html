@@ -28,11 +28,12 @@ This section of the user guide provides answers to common questions about Perma.
     <div class="col-sm-4 reading-toc">
       <nav aria-label="FAQ Page Table of Contents">
         <ul>
-          <li class="reading-toc-section"><a href="#general">General</a></li>
-          <li class="reading-toc-section"><a href="#librarian">Librarians</a></li>
+          <li class="reading-toc-section"><a href="#access">Getting access to Perma</a></li>
+          <li class="reading-toc-section"><a href="#creating">Creating Perma Links</a></li>
+          <li class="reading-toc-section"><a href="#registrars">Registrars</a></li>
+          <li class="reading-toc-section"><a href="#users">Managing Users and Organizations</a></li>
           <li class="reading-toc-section"><a href="#billing">Subscriptions and Billing</a></li>
-          <li class="reading-toc-section"><a href="#journals">Academic journals</a></li>
-          <li class="reading-toc-section"><a href="#technical">Technical questions</a></li>
+          <li class="reading-toc-section"><a href="#technical">Technical</a></li>
         </ul>
       </nav>
     </div>
@@ -40,133 +41,300 @@ This section of the user guide provides answers to common questions about Perma.
     <p id="skip-navigation-target" tabindex="-1" class="sr-only">End of user guide navigation and table of contents</p>
 
     <div class="col-sm-8 reading-body">
-      <h2 class="body-ah" id="general">General</h2>
+      <p class="body-text" id="general"><i>New to Perma? Our <a href="{% url 'about' %}">About page</a> provides an overview of what Perma is and why it matters.</i></p>
 
-      <h3 class="body-bh">Who runs Perma.cc?</h3>
+      <h2 class="body-ah" id="access">Getting access to Perma</h2>
+
+      <h3 class="body-bh" id="who-can-use">Who can use Perma, and is it free?</h3>
       <div class="faq-answer">
-        <p class="body-text">Perma.cc is developed and maintained by the <a href="http://lil.law.harvard.edu">Harvard Library Innovation Lab</a> at the Harvard Law School Library. Perma.cc is administered by a <a href="{% url 'about' %}#perma-partners">consortium</a> of libraries, with each library assisting its local users.
-        </p>
+        <p class="body-text">Anyone can view a Perma Link for free, with no account. To create Perma Links, you need an individual account. Individual accounts are free to sign up for and come with 10 free trial links. After that, how you can use Perma depends on your affiliation:</p>
+        <ul class="body-text" style="list-style-type: disc; padding-left: 1.25em;">
+          <li><p class="body-text">Academic libraries and courts get free, unlimited plans, which they can share with their affiliates, such as faculty, students, staff, and court employees. Contact your library or court to see if it is already a Perma Registrar and to request affiliation. If it isn't, it can <a href="{% url 'sign_up' %}">sign up</a> for free.</p></li>
+          <li><p class="body-text">Other organizations, such as law firms, publishers, news organizations, government agencies, and nonprofits, can subscribe to a paid Registrar plan. <a href="{% url 'sign_up_orgs' %}">Submit this form to request a quote</a>. Perma does offer a discounted rate for verified non-profit organizations.</p></li>
+          <li><p class="body-text">Individuals can <a href="{% url 'docs_accounts' %}#paid-usage-individuals">subscribe to a monthly plan and/or purchase additional links</a>.</p></li>
+        </ul>
       </div>
 
-      <h3 class="body-bh">Who can use Perma.cc?</h3>
+      <h3 class="body-bh">How do I know if my institution is already a Perma Registrar?</h3>
       <div class="faq-answer">
-        <p class="body-text">Anyone can sign up for a Perma.cc subscription by creating an <a href="{% url 'docs' %}#accounts">account</a>, and it is free for anyone associated with a registrar organization. Academic libraries and courts can become registrars for free. Other organizations can become registrars for a monthly fee, and their users would have free access.</p>
+        <p class="body-text">The quickest way is to ask your institution, or email us at <a href="mailto:info@perma.cc">info@perma.cc</a>. Most academic law libraries and many university libraries are already Perma Registrars and can add you to their account. Courts can check with their library or clerk's office.</p>
+        <p class="body-text">You'll also find out when you <a href="{% url 'sign_up' %}">sign up for an individual account</a>. If your email address matches the domain of an existing Registrar, your activation email will tell you which Registrar it is and who to contact there to request affiliation.</p>
       </div>
 
-      <h3 class="body-bh">How long will you keep my Perma.cc Links?</h3>
+      <h3 class="body-bh">Is there a limit to how many Perma Links I can create?</h3>
       <div class="faq-answer">
-        <p class="body-text">Links will be preserved as a part of the permanent collection of participating libraries. While we can't guarantee that these records will be preserved forever, we are hosted by university libraries that have endured for centuries, and we are planning to be around for the long term. If we ever <i>do</i> need to shut down, we have laid out a detailed <a href="{% url 'contingency_plan' %}">contingency plan</a> for preserving existing data.</p>
+        <p class="body-text">It depends on your account. Your Personal Links folder gives you 10 free trial links to start, which allow you to test how Perma captures the web. Beyond that, you must have an individual subscription, purchase additional links, or be affiliated with a Perma Registrar to create more links.</p>
+        <p class="body-text">Academic libraries and courts that are Perma Registrars have free, unlimited usage plans that they share with their affiliates, so links you create in an Organization folder or Sponsored Links folder have no limit.</p>
+        <p class="body-text">If you're affiliated with a Registrar but still hitting a limit, see "<a href="#link-count-limit">Why am I hitting a link count limit?</a>"</p>
       </div>
 
-      <h3 class="body-bh">Can I delete a Perma.cc Link?</h3>
+      <h3 class="body-bh" id="how-long">How long will you keep my Perma Links? What happens if Perma needs to shut down?</h3>
       <div class="faq-answer">
-        <p class="body-text">You can delete links within 24 hours after you create them.</p>
+        <p class="body-text">Perma Links will be preserved as a part of our permanent collection. While we can't guarantee that these Perma Links will be preserved forever, we are hosted by university libraries that have endured for centuries, and plan to be around for the long term. If we ever do need to shut down, we have laid out a detailed <a href="{% url 'contingency_plan' %}">contingency plan</a> for preserving existing data.</p>
       </div>
 
-      <h2 class="body-ah" id="librarian">Libraries</h2>
-
-      <h3 class="body-bh">What is a Perma.cc partner library?</h3>
+      <h3 class="body-bh">How do I delete my account?</h3>
       <div class="faq-answer">
-        <p class="body-text">Perma.cc is administered by a community of partner libraries, also called "registrars." Each of these libraries is responsible for helping its affiliated journals and scholars use Perma.cc. Each of these libraries has special authority and oversight privileges, including the ability to create and remove archiving organizations and to monitor Perma.cc usage by associated users.</p>
-        <p class="body-text">To learn more about the role of libraries in Perma.cc, take a look at our <a href="{% url 'docs_registrars' %}">user guide</a>.</p>
+        <p class="body-text">To delete your account, navigate to your <a href="{% url 'settings_profile' %}">Profile Settings</a>, then select “Request Account Deletion.”</p>
+        <p class="body-text">Note: Perma Links you created are part of the permanent collection, so they will stay available after your account is deleted. If you're affiliated with a Registrar, links you made in Organization folders will remain accessible to its members.</p>
       </div>
 
-      <h3 class="body-bh">Can my library become a Perma.cc partner library?</h3>
+      <h2 class="body-ah" id="creating">Creating Perma Links</h2>
+
+      <h3 class="body-bh">How do I create a Perma Link?</h3>
       <div class="faq-answer">
-        <p class="body-text">Any academic or government library can become a Perma.cc partner library for free. If you're interested, please let us know via this <a href="{% url 'sign_up_libraries' %}">signup form</a>.
-        <p class="body-text">Other libraries should <a href="{% url 'contact' %}?subject=Our%20Library%20Would%20Like%20to%20Use%20Perma">contact us</a> to learn more about the options currently available for your patrons and staff.</p>
+        <p class="body-text">When logged in to your Perma account, enter the URL of the page you want to preserve in the box that says "paste your URL here," then click the "Create Perma Link" button. Perma will visit the page, capture its contents, and create a unique Perma Link for you. The process typically takes a few seconds. Once the capture is complete, you'll be redirected to the new Perma Link. Review it to confirm that it displays correctly, as Perma Links are permanent after 24 hours.</p>
       </div>
 
-      <h3 class="body-bh">What are the fees to become a Perma.cc registrar?</h3>
+      <h3 class="body-bh" id="browser-extension">Is there a Perma browser extension?</h3>
       <div class="faq-answer">
-        <p class="body-text">Becoming a registrar is free for academic libraries and courts. Other libraries or organizations interesting in administering Perma to their users should <a href="{% url 'contact' %}?subject=Our%20Library%20Would%20Like%20to%20Use%20Perma">reach out</a> to discuss subscription options.</p>
+        <p class="body-text">Yes. We offer a browser extension for Chrome and Firefox, plus a bookmarklet that works in any browser. Both let you create a Perma Link for the page you're viewing and are especially handy if you're capturing many pages while you research. You can find and install them from your <a href="{% url 'settings_tools' %}">account settings page</a>.</p>
       </div>
 
-      <h3 class="body-bh">What are the responsibilities of a Perma.cc registrar?</h3>
+      <h3 class="body-bh">Can I create a Perma Link for any URL?</h3>
       <div class="faq-answer">
-        <p class="body-text">Your main responsibility is help the journals and scholars within your community use Perma.cc. This means setting up archiving organizations, helping to train new users and acting as a resource for those at your institution who want to use Perma.cc. You will also serve as the primary point of contact for everyday questions from your users submitted through the contact form. The Perma team is cc'd on these questions in order to help with any bugs or technical issues.</p>
-        <p class="body-text">Check out our user guide for more information on the <a href="{% url 'docs_registrars' %}">authority and responsibilities</a> of registrars.</p>
+        <p class="body-text">Perma can only capture pages that are publicly available on the open web. It can't capture content behind a paywall or login, such as some news sites, academic journals, and social media accounts.</p>
+        <p class="body-text">Even on the open web, some pages are hard to capture well. These include pages with embedded audio or video, sites that block automated visitors like Perma's capture software or produce human-verification puzzles, and pages with interactive content that loads as you scroll or click. Social media is especially difficult, because platforms change their technology and policies often. These challenges affect web archiving tools in general, not just Perma.</p>
+        <p class="body-text">If you're not sure whether Perma can capture a site you need, try it with the 10 free trial links that come with every new account. You can also <a href="{% url 'contact' %}">contact us</a> with questions about capturing a specific site.</p>
       </div>
 
-      <h2 class="body-ah" id="billing">Subscriptions and Billing</h2>
-
-      <h3 class="body-bh">Who qualifies for a free account?</h3>
+      <h3 class="body-bh">How do I cite a Perma Link?</h3>
       <div class="faq-answer">
-        <p class="body-text">For individuals, anyone who is currently affiliated with a registrar organization can request a free account via their Perma administrator. Otherwise, users can access Perma via a paid subscription.</p>
+        <p class="body-text">Include the original URL followed by the Perma Link in your citation. <i>The Bluebook</i> and <i>The Chicago Manual of Style</i> both recommend the use of Perma.cc.</p>
+        <p class="body-text">Rule 18.2.1(d) of the 22nd edition of <i>The Bluebook</i> (2025) provides the following example citation:</p>
+        <p class="body-text">Rebecca J. Rose, <i>The Law as Justice Gorsuch Sees It</i>, Atlantic (Aug. 5, 2024), <a href="https://www.theatlantic.com/ideas/archive/2024/08/interview-justice-neil-gorsuch-over-ruled/679342/">https://www.theatlantic.com/ideas/archive/2024/08/interview-justice-neil-gorsuch-over-ruled/679342/</a> [<a href="https://perma.cc/PT32-56LR">https://perma.cc/PT32-56LR</a>].</p>
       </div>
 
-      <h3 class="body-bh">When will you charge my credit card?</h3>
+      <h3 class="body-bh">Why does my Perma Link look different from the live page in my browser?</h3>
       <div class="faq-answer">
-        <p class="body-text">For monthly subscribers, your card will be charged monthly starting on the date you activate your subscription (e.g. You activate your subscription on May 18th. Your next charge will occur on June 18th, then July 18th, etc.). For annual subscriptions, you will be charged on the anniversary of the day you activated your subscription.</p>
+        <p class="body-text">Perma captures each page in its own private browser on Harvard’s servers, so a Perma Link shows what the website sent to Perma at the moment of capture. That can differ from what you see in your own browser for a few reasons. If you're logged in to a site or have cookies saved, you may see personalized content that Perma doesn't. Pop-ups, cookie banners, and ads may appear differently during capture. Interactive content, such as infinite scroll, embedded video, or content that only loads after you click, may not be fully recorded. Some sites may block automated visitors like Perma's capture software.</p>
+        <p class="body-text">Every Perma Link includes a screenshot taken at the time of capture, which is a reliable visual reference if the interactive view looks off. If something important is missing, see "<a href="#capture-fails">What should I do if the capture fails or is incomplete?</a>" To learn how capture works, see "<a href="#how-perma-captures">How does Perma capture web pages?</a>"</p>
       </div>
 
-      <h3 class="body-bh">What happens if I change my subscription Tier in the middle of the billing month?</h3>
+      <h3 class="body-bh" id="edit-or-delete">Can I edit or delete a Perma Link?</h3>
       <div class="faq-answer">
-        <p class="body-text">Tier changes will take effect immediately. For upgrades, we'll immediately increase your link limit to that of your new subscription minus the links you've already used, and your card will be charged a prorated amount based on how much of the billing month is left. At the beginning of the next billing month, you will be charged at the new rate.</p>
-        <p class="body-text">For downgrades, we will immediately reimburse you the prorated difference in price for the month. At the beginning of the next billing month, your link limit will be reduced and you will be charged at the new rate moving forward.</p>
-        <p class="body-text">Still have questions? <a href="{% url 'contact' %}">Get in touch,</a> we're happy to help.</p>
+        <p class="body-text">You can delete a link within 24 hours after creation. If the live capture fails or is incomplete, you also have 24 hours to manually upload your own JPEG, PNG, or PDF of the page as a workaround. After 24 hours, the Perma Link becomes part of our permanent collection and can no longer be deleted or replaced with a manual upload.</p>
+        <p class="body-text">You can edit the title, notes, and folder assignment of a Perma Link at any time. However, the archived content itself cannot be modified after the 24-hour period. This ensures the integrity of the preserved capture.</p>
       </div>
 
-      <h3 class="body-bh">Will I lose links I've already made if I cancel or downgrade my subscription?</h3>
+      <h3 class="body-bh" id="capture-fails">What should I do if the capture fails or is incomplete?</h3>
       <div class="faq-answer">
-        <p class="body-text">Nope. After 24 hours all Perma Links are added to our permanent collection and will be accessible and controllable by you. The only thing a change in your subscription would affect is now many <i>new</i> Perma Links you can create.
+        <p class="body-text">If the capture process fails, Perma will display an error message saying "we're unable to create your Perma Link," and below that, a button to "upload your own archive." You can use it to upload your own file (PDF, PNG, or JPG) and create the Perma Link manually.</p>
+        <p class="body-text">Incomplete captures will generate a Perma Link, but may not successfully display the intended information on the captured site. An incomplete capture may be caused by closed content behind logins or paywalls, sites that detect and block Perma's capture bots (sometimes leaving only a CAPTCHA screen), and interactive content such as infinite scroll that only appears after user interaction.</p>
+        <p class="body-text">For step-by-step help, see our guides:</p>
+        <ul class="body-text" style="list-style-type: disc; padding-left: 1.25em;">
+          <li><p class="body-text"><a href="https://docs.google.com/presentation/d/1f7XoIw_5C3HRReZouL7eu9_hTGh1yYeC/edit?usp=sharing&amp;ouid=118039314415333530734&amp;rtpof=true&amp;sd=true">Failed Capture: Manual Upload Workaround to Create a Perma Link</a></p></li>
+          <li><p class="body-text"><a href="https://docs.google.com/presentation/d/1Inqa6XS6DDxQTQ6rm807ZyBM-J9FPDZc/edit?usp=sharing&amp;ouid=118039314415333530734&amp;rtpof=true&amp;sd=true">Manual Upload for Blocked or Incomplete Captures</a></p></li>
+        </ul>
+        <p class="body-text">You can delete the Perma Link to a failed or incomplete capture within 24 hours after capture to reduce folder clutter and/or free up any associated link slots.</p>
       </div>
 
-      <h2 class="body-ah" id="journals">Academic journals</h2>
-
-      <h3 class="body-bh">Which journal members should be affiliated users?</h3>
+      <h3 class="body-bh">Can I create multiple Perma Links at a time?</h3>
       <div class="faq-answer">
-        <p class="body-text">That's up to you to decide, in consultation with your registrar. Different journals do it differently. Some journals affiliate all journal members with the organization. Some do so only for senior editorial staff.</p>
+        <p class="body-text">Yes. Use the Link Batch feature to submit a list of URLs in a single operation. On your Perma dashboard, select "create multiple links" underneath the "Create Perma Link" button, paste a list of URLs (one per line), and choose the destination folder before submitting. You can track progress in the "Link Batch History" section on the left side of your dashboard. Each URL will be marked pending, successful, or failed as the batch is processed. For failed links, you'll typically see the reason and an option to upload your own archive. Large batches may take several minutes, and you don't need to stay on the page while they process. We strongly recommend checking the resulting Perma Links to confirm the captures are complete and accurate before citing them.</p>
       </div>
 
-      <h3 class="body-bh">What happens when journal members graduate?</h3>
+      <h3 class="body-bh">How can I organize my Perma Links?</h3>
       <div class="faq-answer">
-        <p class="body-text">That's up to you to decide, in consultation with your registrar. Different journals do it differently. Some journals remove affiliated users upon graduation. Others don't. Bear in mind that if you keep affiliated users on after graduation, any links they create will be associated with your journal's organization and visible to all of the users for your organization. Likewise, they will be able to access (and potentially modify) any links others on your journal create.</p>
-        <p class="body-text">Review our <a href="{% url 'docs_accounts' %}">user guide</a> to learn more about adding and removing users.</p>
+        <p class="body-text">Perma provides a folder system that lets you group related Links together in folders and subfolders (for example by project, article, or case). When creating a new Perma Link, you can select which folder to save it to, and you can move existing Links between folders at any time. You can also edit each Link’s title and add notes, which are visible only to you and your Organization. If you are an Organization User or Sponsored User, make sure you create Links within an associated folder and not your Personal Links folder, which is limited to 10 free trial Links unless you have a paid usage plan.</p>
       </div>
 
-      <h3 class="body-bh">Can users be affiliated with multiple organizations?</h3>
+      <h3 class="body-bh">Can I make my Perma Links private?</h3>
+      <div class="faq-answer">
+        <p class="body-text">Yes. Perma Links are public by default and accessible by anyone with the Link. You can change the private or public status of an individual Perma Link through its Link Details section. Perma Links can also be set to private by default at the Organization level, so that every new Link is private as soon as it's created. Any Organization User can adjust this in their Organization settings. Private Perma Links are accessible only to the individual account, Organization, and Registrar responsible for the capture, and readers will see a black Perma Link banner instead of the usual blue one. Any Perma Links that have been the subject of a valid DMCA takedown notice are made private.</p>
+      </div>
+
+      <h3 class="body-bh" id="link-count-limit">Why am I hitting a link count limit?</h3>
+      <div class="faq-answer">
+        <p class="body-text">If you’re affiliated with a Registrar, make sure that you are creating new Perma Links within one of your Organizational folders or your Sponsored Links folder, rather than the Personal Links folder. You can find your Organizational folders in the dropdown menu underneath where you paste URLs or on the folder tree on the left-hand side.</p>
+        <p class="body-text">The Personal Links folder is private to the individual user, and is limited to 10 free trial links unless you have a paid usage plan.</p>
+      </div>
+
+      <h3 class="body-bh">Can I download or export my Perma Links?</h3>
+      <div class="faq-answer">
+        <p class="body-text">You can download the archive for any Perma Link you created, or that belongs to your Organization. Open the Perma Link and click "show record details" in the blue banner at the top of the page. Two formats are available: a WARC file, the industry-standard format for web archives, and a WACZ file, which packages the WARC data and its metadata into a single ZIP-based file. You can view these files with a compatible replay tool such as <a href="https://replayweb.page/">ReplayWeb.page</a>.</p>
+        <p class="body-text">To get a list of all the Perma Links in a folder, open the folder and click the "Export Links" icon in the top right of the folder header. This downloads a CSV file.</p>
+      </div>
+
+      <h3 class="body-bh">How does Perma handle copyright?</h3>
+      <div class="faq-answer">
+        <p class="body-text">Perma preserves individual web pages at the request of users who are citing them in scholarship, court documents, journalistic publications, and similar works. It doesn't crawl entire websites, and archived pages aren't indexed by search engines or used for AI training. For more background, see our <a href="https://docs.google.com/document/d/13XjSFpZCFXkR45fSyklkTT2C0y7EE_WT52OQxDq0D8Q/edit?usp=sharing">guide to citation-based web archiving and copyright</a>.</p>
+        <p class="body-text">If you're a rights holder with concerns about an existing Perma Link, please see our <a href="{% url 'copyright_policy' %}">Copyright Policy</a>.</p>
+      </div>
+
+      <h2 class="body-ah" id="registrars">Registrars</h2>
+
+      <h3 class="body-bh">What is a Perma Registrar?</h3>
+      <div class="faq-answer">
+        <p class="body-text">Perma offers group accounts for partner institutions such as academic libraries, courts, and other organizations, which are called "Registrars." Each Registrar is administered locally and supports its affiliated users, such as journal editors, faculty, students, attorneys, or court staff, in using Perma. Registrars also have special administrative and oversight privileges, including the ability to create and remove Organization folders and to monitor Perma usage by affiliated users.</p>
+      </div>
+
+      <h3 class="body-bh">Can my institution become a Perma Registrar, and what does it cost?</h3>
+      <div class="faq-answer">
+        <p class="body-text">Academic libraries and courts can become Perma.cc Registrars for free. If you're interested, please let us know via this <a href="{% url 'sign_up_libraries' %}">signup form</a>. We recommend checking with your local librarian or administrator to see if your institution is already a Perma partner.</p>
+        <p class="body-text">Other organizations, such as law firms, government agencies, and nonprofits, can become Registrars through a paid subscription. Please <a href="{% url 'sign_up_orgs' %}">submit this form</a> to learn more and receive a quote.</p>
+      </div>
+
+      <h3 class="body-bh">What are the responsibilities of a Perma Registrar?</h3>
+      <div class="faq-answer">
+        <p class="body-text">Each Registrar is administered by 1-3 Registrar Users. As a Registrar User, your main responsibility is to help your affiliated users use Perma. This means setting up Organization folders, training new users on Perma Link creation within your Registrar’s policies and procedures, and acting as a resource for those at your institution who want to use Perma.cc. You will also serve as the primary point of contact for everyday questions from your users submitted through the contact form. The Perma team is cc'd on these questions in order to help with any bugs or technical issues. Check out our user guide for more information on the <a href="{% url 'docs_registrars' %}">authority and responsibilities</a> of Registrar Users.</p>
+      </div>
+
+      <h3 class="body-bh">How many users can we designate as Registrar Users for our account?</h3>
+      <div class="faq-answer">
+        <p class="body-text">While there is no set limit to the number of Registrar Users you can have, we recommend having fewer than five Registrar Users. Typically, we have seen the most success with 1-3 Registrar Users.</p>
+      </div>
+
+      <h3 class="body-bh">Can Registrar Users also be Organization Users?</h3>
+      <div class="faq-answer">
+        <p class="body-text">No. Registrar Users already have oversight of all Organizations, Organization Users, and their links, so they don't need to be added as Organization Users.</p>
+      </div>
+
+      <h2 class="body-ah" id="users">Managing Users and Organizations</h2>
+
+      <h3 class="body-bh">Can an Organization User be affiliated with multiple Organizations?</h3>
       <div class="faq-answer">
         <p class="body-text">Yes.</p>
       </div>
 
-      <h3 class="body-bh">What does the Bluebook say about using Perma.cc?</h3>
+      <h3 class="body-bh">Can a user be both a Sponsored User and an Organization User at the same time?</h3>
       <div class="faq-answer">
-        <p class="body-text">Rule 18.2.1(d) in the 20th Edition of <a href="https://www.legalbluebook.com/">The Bluebook</a> says: "Archiving of Internet sources is encouraged, but only when a reliable archival tool is available.  For citations to Internet sources, append the archive URL to the full citation in brackets."</p>
-        <p class="body-text">The Bluebook uses Perma.cc as an example of a reliable archival tool.</p>
+        <p class="body-text">Yes. A person can have a Sponsorship from a Registrar and also belong to one or more Organizations. When creating a Perma Link, they choose where it goes from the folder dropdown: their Sponsored Links folder (visible only to them and the Registrar) or an Organization folder (visible to everyone in that Organization).</p>
+      </div>
+
+      <h3 class="body-bh">Does removing or deleting a user delete the Perma Links that user created?</h3>
+      <div class="faq-answer">
+        <p class="body-text">No. Perma Links are never deleted when someone's affiliation changes or is removed.</p>
+        <p class="body-text">When an Organization User is removed from an Organization, the Perma Links they created stay with the Organization and remain visible to its members, but the removed user can no longer access that Organization's folders or its Perma Links.</p>
+      </div>
+
+      <h3 class="body-bh">Can a Perma Link be associated with multiple Organizations or folders?</h3>
+      <div class="faq-answer">
+        <p class="body-text">No. Each Perma Link belongs to one folder at a time, though you can move it between folders you have access to. If several journals or teams need the same source, each can create its own Perma Link, or one can share the existing link for use in citations.</p>
+      </div>
+
+      <h3 class="body-bh">How do user affiliation expiration dates work?</h3>
+      <div class="faq-answer">
+        <p class="body-text">When you add a user to an Organization or grant a Sponsorship, you can set their affiliation to end on a specific date. This is useful for people who will only need access for a set period, such as graduating students or temporary staff. To set an expiration date, uncheck the "Permanent affiliation" box and choose an expiration date. You can change or remove the date at any time.</p>
+        <p class="body-text">On the expiration date, the user is removed from the Organization and can no longer create Perma Links in its folders, but any links they've already made will stay with the Organization and remain available to its other members.</p>
+      </div>
+
+      <h3 class="body-bh">How do I add new users to an Organization?</h3>
+      <div class="faq-answer">
+        <p class="body-text">In your dashboard, open the <a href="{% url 'user_management_manage_organization_user' %}">Org Users page</a>, choose “Add Organization user” or “add multiple users”, and enter the person’s email address. If they already have a Perma.cc account, they're added right away. If not, we create an account and send them an activation email.</p>
+        <p class="body-text">To grant a Sponsorship to an individual user, go to the <a href="{% url 'user_management_manage_sponsored_user' %}">Sponsored Users page</a>.</p>
+      </div>
+
+      <h3 class="body-bh">Can I add multiple new users at the same time?</h3>
+      <div class="faq-answer">
+        <p class="body-text">Yes. When on the “Org Users” page, click “add multiple users.” Upload a CSV with the following fields: first_name, last_name, email. First and last name columns may be left blank.</p>
+        <p class="body-text">If there is already a Perma account associated with an email, we will add an Organization affiliation. If there is not, an account will be created automatically and affiliated with the selected Organization.</p>
+      </div>
+
+      <h3 class="body-bh">If I lose my Sponsorship, can I still access my Perma Links?</h3>
+      <div class="faq-answer">
+        <p class="body-text">Yes. If a Registrar removes your Sponsorship, you can no longer create new links in your Sponsored Links folder, but you and the Registrar can still view the Perma Links in it. Like all Perma Links older than 24 hours, they stay in the permanent collection and keep working for readers.</p>
+      </div>
+
+      <h2 class="body-ah" id="billing">Subscriptions and Billing</h2>
+
+      <h3 class="body-bh">How can I change subscription tiers?</h3>
+      <div class="faq-answer">
+        <p class="body-text">Go to the <a href="{% url 'settings_usage_plan' %}">Usage Plan page</a> of your dashboard to view your options. Registrar Users should contact us at <a href="mailto:info@perma.cc">info@perma.cc</a> to upgrade or downgrade their subscription tier.</p>
+      </div>
+
+      <h3 class="body-bh">When will you charge my credit card?</h3>
+      <div class="faq-answer">
+        <p class="body-text">For monthly subscribers, your card will be charged monthly starting on the date you activate your subscription (for example, if you activate your subscription on May 18th, your next charge will occur on June 18th, then July 18th, etc.). For annual subscriptions, you will be charged on the anniversary of the day you activated your subscription.</p>
+      </div>
+
+      <h3 class="body-bh">How can I update my credit card details?</h3>
+      <div class="faq-answer">
+        <p class="body-text">You can update your credit card information via the <a href="{% url 'settings_usage_plan' %}">Usage Plan</a> page of your dashboard when logged in.</p>
+      </div>
+
+      <h3 class="body-bh">What happens if I change my subscription tier in the middle of the billing month?</h3>
+      <div class="faq-answer">
+        <p class="body-text">Tier changes will take effect immediately. For upgrades, we'll immediately increase your link limit to that of your new subscription minus the links you've already used, and your card will be charged a prorated amount based on how much of the billing month is left. At the beginning of the next billing month, you will be charged at the new rate.</p>
+        <p class="body-text">For downgrades, we will immediately reimburse you the prorated difference in price for the month. At the beginning of the next billing month, your link limit will be reduced and you will be charged at the new rate moving forward.</p>
+      </div>
+
+      <h3 class="body-bh">Will I lose links I've already made if I cancel or downgrade my subscription?</h3>
+      <div class="faq-answer">
+        <p class="body-text">No, after 24 hours all Perma Links are added to our permanent collection and will remain accessible to you. A change in your subscription would only affect how many <i>new</i> Perma Links you can create.</p>
+      </div>
+
+      <h3 class="body-bh">Do I need a subscription to make a one-time purchase of links?</h3>
+      <div class="faq-answer">
+        <p class="body-text">No, an individual does not need a subscription to purchase additional links. You can also purchase additional links on top of a monthly subscription.</p>
+      </div>
+
+      <h3 class="body-bh">Do links from one-time purchases ever expire?</h3>
+      <div class="faq-answer">
+        <p class="body-text">No. Links from one-time purchases don't expire, so you can use them on any timeline.</p>
+      </div>
+
+      <h3 class="body-bh">For individual monthly subscriptions, do uncreated links carry over?</h3>
+      <div class="faq-answer">
+        <p class="body-text">No, uncreated links do not carry over to the next subscription period.</p>
+      </div>
+
+      <h3 class="body-bh">What forms of payment does Perma accept?</h3>
+      <div class="faq-answer">
+        <p class="body-text">We accept all major credit cards, including Visa, Mastercard, and American Express.</p>
+      </div>
+
+      <h3 class="body-bh">Why is my account on hold?</h3>
+      <div class="faq-answer">
+        <p class="body-text">Your account may be placed on hold if your billing information is incorrect or outdated, if your bank declines a charge, or if our third-party payment processor encounters an error. Please get in touch with us at <a href="mailto:info@perma.cc">info@perma.cc</a> so we can investigate.</p>
+      </div>
+
+      <h3 class="body-bh">How do I cancel my subscription?</h3>
+      <div class="faq-answer">
+        <p class="body-text">Go to the <a href="{% url 'settings_usage_plan' %}">Usage Plan page</a> of your dashboard.</p>
       </div>
 
       <h2 class="body-ah" id="technical">Technical</h2>
 
-      <h3 class="body-bh">Which web browsers does Perma.cc support?</h3>
+      <h3 class="body-bh">Which web browsers does Perma support?</h3>
       <div class="faq-answer">
-        <p class="body-text">Perma.cc works on Chrome, Firefox, Safari and IE10+.</p>
+        <p class="body-text">Perma.cc is a web-based application that runs in any browser (Firefox, Chrome, Edge, and Safari) and does not require installation. Just visit perma.cc in your preferred browser and log in.</p>
+        <p class="body-text">To create Perma Links without leaving the page you're on, see "<a href="#browser-extension">Is there a Perma browser extension?</a>"</p>
       </div>
 
-      <h3 class="body-bh">Is Perma.cc open source?</h3>
+      <h3 class="body-bh" id="open-source">Is Perma open source?</h3>
       <div class="faq-answer">
-        <p class="body-text">Why yes, it is. The Perma.cc code is <a href="https://github.com/harvard-lil/perma">available on Github</a> and dual licensed under the MIT and GPL licenses. Contributions are most welcome.</p>
+        <p class="body-text">Yes, it is <a href="https://github.com/harvard-lil/perma">available on GitHub</a> and dual licensed under the MIT and GPL licenses. Contributions are most welcome.</p>
+        <p class="body-text">Our <a href="https://tools.perma.cc/">Perma Tools</a> page also highlights tailored tooling, research, and experiments developed in the course of our work, shared for use by the broader web archiving community.</p>
       </div>
 
-      <h3 class="body-bh">Does Perma.cc have an API?</h3>
+      <h3 class="body-bh">Does Perma have an API?</h3>
       <div class="faq-answer">
-        <p class="body-text">Why yes, we do. It's still in its infancy, but if you're interested in learning more please check our <a href="{% url 'dev_docs' %}">developer guide</a> for the details.</p>
+        <p class="body-text">Yes, please check our <a href="{% url 'dev_docs' %}">developer guide</a> for more details.</p>
       </div>
 
-      <h3 class="body-bh">Does Perma.cc preserve embedded links (sometimes also called "deep links" or "secondary links")?</h3>
+      <h3 class="body-bh">Does Perma preserve embedded links (sometimes also called "deep links" or "secondary links")?</h3>
       <div class="faq-answer">
-        <p class="body-text">No. Perma.cc preserves only the targeted page. It does not drill down to capture pages that are linked on the targeted page. So for example, if you use Perma.cc to preserve a page that has 10 links on it, you would preserve that page but not the pages available at the 10 links.</p>
+        <p class="body-text">No. Because Perma is designed for citation, it’s a single-page capture engine that preserves only the page you submit. It does not crawl or drill down to capture pages that are linked on the targeted page. For example, if you archive a page that contains 10 links, only that single page is captured—not the 10 linked pages. If you’d like to capture the embedded links as well, you’ll need to create a separate Perma Link for each one.</p>
       </div>
 
-      <h3 class="body-bh">How do I view a downloaded archive?</h3>
+      <h3 class="body-bh" id="how-perma-captures">How does Perma capture web pages?</h3>
       <div class="faq-answer">
-        <p class="body-text">Perma archives are downloadable and can be viewed using tools that can replay WARC files like <a href="https://replayweb.page/">ReplayWeb.page</a></p>
+        <p class="body-text">When you submit a URL, Perma's capture software opens the page in its own private browser on our servers, the way a reader would, and records everything the website sends back: the text, images, styling, and scripts that make up the page. Everything is saved in WARC and WACZ files, the standard formats for web archiving.</p>
+        <p class="body-text">When someone visits the Perma Link, they see the page played back from those records, not loaded from the live site. That's why the Perma Link shows the page exactly as it was at the moment of capture, even if the original later changes or disappears.</p>
+        <p class="body-text">Because the capture runs in Perma's own browser rather than yours, it never records your logins, passwords, or personal browsing session. It also gives each archive more authority, since it's a third-party record of what the website served, not a copy from an individual user's computer.</p>
+        <p class="body-text">More technical detail: Perma's capture engine is called Scoop. Scoop uses Playwright to drive a Chromium browser to the requested URL. It uses a custom HTTP proxy to intercept network exchanges happening between Chromium and the server hosting the web page. The granular control we have over the HTTP proxy ensures that what we intercepted was indeed what the server sent to the browser, unprocessed. For example, it keeps malformed or repeated HTTP headers, which can help show exactly what a website sent at the moment it was captured.</p>
+        <p class="body-text">For more information about our Scoop capture engine, <a href="https://github.com/harvard-lil/scoop">view the code</a> and <a href="https://lil.law.harvard.edu/blog/2023/04/13/scoop-witnessing-the-web/">read the blog post</a>.</p>
       </div>
 
-      <h3 class="body-bh">Are Perma.cc archives available in search engines?</h3>
+      <h3 class="body-bh">Are Perma Links available in search engines?</h3>
       <div class="faq-answer">
-        <p class="body-text">Perma does not crawl entire domains like search engines or AI web crawlers do, and archived pages are not searchable through search engines.</p>
-        <p class="body-text">Perma is purpose-built for citation. Unlike broad web archives that aim to preserve as much of the internet as possible, Perma focuses specifically on creating snapshots of individual web pages for use in citations.</p>
+        <p class="body-text">No. Because Perma focuses on single-page captures for academic and legal citations, Perma does not crawl entire domains like search engines or AI web crawlers do, and archived pages are not searchable through search engines.</p>
+      </div>
+
+      <h3 class="body-bh">How can I allowlist Perma for my domain so my site can be captured?</h3>
+      <div class="faq-answer">
+        <p class="body-text">We can allowlist specific user agents to allow Perma to capture your domain. Please contact us at <a href="mailto:info@perma.cc">info@perma.cc</a> to set this up.</p>
       </div>
     </div>
   </div>
