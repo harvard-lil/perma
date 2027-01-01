@@ -1,9 +1,17 @@
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 describe('Capture status below the fixed header', () => {
+  let registrations
+  beforeEach(() => {
+    registrations = vi.spyOn(window, 'addEventListener')
+  })
+
   afterEach(() => {
     document.body.innerHTML = ''
-    window.onresize = null
+    for (const [type, listener] of registrations.mock.calls) {
+      if (type === 'resize') window.removeEventListener(type, listener)
+    }
+    registrations.mockRestore()
     vi.resetModules()
   })
 

@@ -20,11 +20,11 @@ function init () {
 
   initCopyLink();
 
-  window.onresize = function(){
+  window.addEventListener("resize", function () {
     if (resizeTimeout != null)
       clearTimeout(resizeTimeout);
     resizeTimeout = setTimeout(adjustTopMargin, 200);
-  };
+  });
 }
 
 export function handleShowDetails (open) {
