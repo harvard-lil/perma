@@ -1,5 +1,5 @@
 {% if capture.status == 'failed' %}
-  <div class="record-message">
+  <div class="record-message capture-status">
     <p class="record-message-primary">Capture failed.</p>
     <p class="record-message-secondary">Perma was unable to archive the contents of this link.</p>
     {% if link.screenshot_capture and link.screenshot_capture.status == 'success' %}
@@ -8,7 +8,7 @@
     <p class="record-message-secondary"><a href="{{link.submitted_url}}">View the live page</a></p>
   </div>
 {% elif capture.status == 'pending' %}
-  <div class="record-message">
+  <div class="record-message capture-status">
     <p class="record-message-primary">Capture pending.</p>
     <p class="record-message-secondary">Perma has not yet finished archiving the contents of this link.<br/>Please try again later.</p>
   </div>
