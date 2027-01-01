@@ -20,22 +20,26 @@ function init () {
 
   initCopyLink();
 
-  window.onresize = function(){
+  window.addEventListener("resize", function () {
     if (resizeTimeout != null)
       clearTimeout(resizeTimeout);
     resizeTimeout = setTimeout(adjustTopMargin, 200);
-  };
+  });
 }
 
 export function handleShowDetails (open) {
   detailsButton.textContent = open ? "Hide record details":"Show record details";
   detailsTray.style.display = open ? "block" : "none";
-  viewMode.style.display = open ? "none" : "block" ;
+  if (viewMode) viewMode.style.display = open ? "none" : "block";
+  adjustTopMargin();
 }
 
 function adjustTopMargin () {
   let wrapper = document.getElementsByClassName("capture-wrapper")[0];
   let header = document.getElementsByTagName('header')[0];
+  if (!header) return;
+  const status = document.querySelector(".capture-status");
+  if (status) status.style.marginTop = `${header.offsetHeight + 24}px`;
   if (!wrapper) return;
   wrapper.style.marginTop = `${header.offsetHeight}px`;
   wrapper.style.height = `calc(100% - ${header.offsetHeight}px)`;
