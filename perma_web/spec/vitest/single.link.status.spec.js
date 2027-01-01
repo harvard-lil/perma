@@ -4,7 +4,6 @@ describe('Capture status below the fixed header', () => {
   afterEach(() => {
     document.body.innerHTML = ''
     window.onresize = null
-    vi.useRealTimers()
     vi.resetModules()
   })
 
@@ -29,12 +28,12 @@ describe('Capture status below the fixed header', () => {
     document.querySelector('#details-button').click()
     expect(parseInt(message.style.marginTop)).toBeGreaterThan(height)
 
-    vi.useFakeTimers()
     height = 190
     window.dispatchEvent(new Event('resize'))
-    vi.runAllTimers()
-    expect(parseInt(message.style.marginTop)).toBeGreaterThan(height)
-    expect(parseInt(message.style.marginTop)).toBeLessThan(310)
+    await vi.waitFor(() => {
+      expect(parseInt(message.style.marginTop)).toBeGreaterThan(height)
+      expect(parseInt(message.style.marginTop)).toBeLessThan(310)
+    })
   })
 
   it('still sizes successful captures and toggles their controls', async () => {
