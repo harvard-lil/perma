@@ -34,7 +34,14 @@ const userSubmittedLinks = ref('')
 const errors = ref({})
 const globalError = ref()
 
-let progressInterval;
+let progressTimer
+let batchSession = 0
+
+const stopPolling = () => {
+  // Ignore any response still in flight when the dialog closes or changes batch.
+  batchSession++
+  clearTimeout(progressTimer)
+}
 
 const dialogRef = ref('')
 const handleOpen = () => {
@@ -43,6 +50,7 @@ const handleOpen = () => {
 
 const showBatchHistory = (id) => {
   /* called from LinkBatchHistory.vue */
+  stopPolling()
   batchCaptureId.value = id
   batchCaptureStatus.value = 'isValidating'
   batchCSVUrl.value = `/api/v1/archives/batches/${id}/export`
@@ -51,7 +59,7 @@ const showBatchHistory = (id) => {
 }
 
 const handleReset = () => {
-  clearInterval(progressInterval)
+  stopPolling()
   userSubmittedLinks.value = ''
   batchCaptureJobs.value = []
   batchDialogTitle.value = defaultDialogTitle
@@ -103,10 +111,12 @@ const handleBatchCaptureRequest = async () => {
     return
   }
 
+  const session = batchSession
   const {data, error, response} = await fetchDataOrError("/archives/batches/", {
     method: "POST",
     data: formData
   });
+  if (session !== batchSession) return
 
   if (error) {
     ({formErrors: errors.value, globalError: globalError.value} = getErrorMessages(error, data, response, Object.keys(formData)))
@@ -121,18 +131,18 @@ const handleBatchCaptureRequest = async () => {
 
   // poll for updates
   handleBatchDetailsFetch()
-  progressInterval = setInterval(handleBatchDetailsFetch, 2000)
 
   // show new links in links list
   globalStore.components.linkList.fetchLinks();
 };
 
 const handleBatchDetailsFetch = async () => {
-
+  const session = batchSession
   const {data, error} = await fetchDataOrError(`/archives/batches/${batchCaptureId.value}`);
 
+  if (session !== batchSession) return
+
   if (error) {
-    clearInterval(progressInterval)
     batchCaptureStatus.value = 'urlError'
     return
   }
@@ -183,11 +193,14 @@ const handleBatchDetailsFetch = async () => {
   }
 
   if (allJobs.completed) {
-    clearInterval(progressInterval);
     batchCaptureStatus.value = 'isCompleted';
 
     // show new links in links list
     globalStore.components.linkList.fetchLinks();
+  } else {
+    // A batch opened from history can still be running. Poll serially in either case.
+    batchCaptureStatus.value = 'isQueued'
+    progressTimer = setTimeout(handleBatchDetailsFetch, 2000)
   }
 };
 
@@ -197,7 +210,7 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
   globalStore.components.batchDialog = null
-  clearInterval(progressInterval)
+  stopPolling()
 });
 
 defineExpose({

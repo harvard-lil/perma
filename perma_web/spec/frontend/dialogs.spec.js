@@ -248,6 +248,60 @@ describe('CreateLinkBatch dialog', () => {
     expect(wrapper.get('h3').text()).toBe('Create a Link Batch')
   })
 
+  it('shows pending batch history and polls until the export is ready', async () => {
+    vi.useFakeTimers({toFake: ['setTimeout', 'clearTimeout']})
+    const {pinia, store} = configureStore()
+    store.components.linkList = {fetchLinks: vi.fn()}
+    const batch = status => response({
+      target_folder: personalFolder,
+      capture_jobs: [{status, step_count: 0, guid: 'ABCD-1234'}],
+    })
+    const fetchMock = vi.spyOn(globalThis, 'fetch')
+      .mockResolvedValueOnce(batch('pending'))
+      .mockResolvedValueOnce(batch('completed'))
+    const wrapper = mount(CreateLinkBatch, {global: {plugins: [pinia]}})
+    try {
+      wrapper.vm.showBatchHistory(99)
+      await flushPromises()
+      expect(wrapper.text()).toContain('Queued.')
+      expect(wrapper.text()).not.toContain('Export list as CSV')
+
+      await vi.advanceTimersByTimeAsync(2000)
+      await flushPromises()
+      expect(wrapper.text()).toContain('Batch complete.')
+      expect(wrapper.get('a[href$="/export"]').attributes('href')).toBe('/api/v1/archives/batches/99/export')
+
+      await vi.advanceTimersByTimeAsync(4000)
+      expect(fetchMock).toHaveBeenCalledTimes(2)
+    } finally {
+      wrapper.unmount()
+      vi.useRealTimers()
+    }
+  })
+
+  it('ignores a late response after closing history and opening a different batch', async () => {
+    const {pinia, store} = configureStore()
+    store.components.linkList = {fetchLinks: vi.fn()}
+    const completed = name => response({target_folder: {name}, capture_jobs: [{status: 'completed'}]})
+    let finishFirst
+    vi.spyOn(globalThis, 'fetch')
+      .mockReturnValueOnce(new Promise(resolve => { finishFirst = resolve }))
+      .mockResolvedValueOnce(completed('Second folder'))
+    const wrapper = mount(CreateLinkBatch, {global: {plugins: [pinia]}})
+
+    wrapper.vm.showBatchHistory(1)
+    await closeButton(wrapper).trigger('click')
+    wrapper.vm.showBatchHistory(2)
+    await flushPromises()
+    finishFirst(completed('First folder'))
+    await flushPromises()
+
+    expect(wrapper.text()).toContain('Second folder')
+    expect(wrapper.text()).not.toContain('First folder')
+    expect(store.components.linkList.fetchLinks).toHaveBeenCalledTimes(1)
+    wrapper.unmount()
+  })
+
   it('fully resets on close -- clearing the entered URLs -- unlike UploadForm, which leaves its fields untouched', async () => {
     const {pinia} = configureStore()
     const wrapper = mount(CreateLinkBatch, {global: {plugins: [pinia]}})
