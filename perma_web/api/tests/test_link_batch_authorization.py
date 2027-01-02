@@ -34,6 +34,20 @@ class LinkBatchAuthorizationTestCase(ApiResourceTestCase):
             ).exists()
         )
 
+    def test_non_list_urls_do_not_create_a_batch(self):
+        self.api_client.force_authenticate(user=self.regular_user)
+        before = LinkBatch.objects.count()
+        for urls in (None, '', {}):
+            with self.subTest(urls=urls):
+                response = self.api_client.post(
+                    self.list_url,
+                    data={'urls': urls, 'target_folder': self.regular_user.root_folder.pk},
+                    format='json',
+                )
+                self.assertEqual(response.status_code, 400)
+                self.assertIn('urls', self.deserialize(response))
+                self.assertEqual(LinkBatch.objects.count(), before)
+
     def test_should_reject_batch_in_inaccessible_folder_without_returning_folder_data(self):
         target_folder = self.org_user.root_folder
         response = self.post_batch(self.regular_user, target_folder)

@@ -47,6 +47,9 @@ class LinkBatchesListView(BaseView):
         if request.content_type != 'application/json':
             content = {'detail': 'content-type must be aplication/json'}
             return Response(content, status=status.HTTP_400_BAD_REQUEST)
+        urls = request.data.get('urls', [])
+        if not isinstance(urls, list):
+            raise ValidationError({'urls': ['Expected a list of URLs.']})
         request.data['created_by'] = request.user.pk
 
         # save batch
@@ -67,7 +70,7 @@ class LinkBatchesListView(BaseView):
                     'folder': request.data['target_folder'],
                     'human': request.data.get('human', False)
                 }
-            } for url in request.data.get('urls', [])
+            } for url in urls
         ]
         dispatch_multiple_requests(request, call_list, {"batch": batch_id})
         # TODO: how can we communicate these errors to the user?
