@@ -37,7 +37,7 @@ class LinkBatchAuthorizationTestCase(ApiResourceTestCase):
     def test_non_list_urls_do_not_create_a_batch(self):
         self.api_client.force_authenticate(user=self.regular_user)
         before = LinkBatch.objects.count()
-        for urls in (None, '', {}):
+        for urls in ('', {}, None):
             with self.subTest(urls=urls):
                 response = self.api_client.post(
                     self.list_url,
